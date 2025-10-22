@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cinta untukmu 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffc0cb;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    #startBtn {
+      background-color: #ff69b4;
+      color: white;
+    }
+
+    #question {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #questionText {
+      font-size: 24px;
+      color: #d63384;
+    }
+
+    #buttons {
+      position: relative;
+      width: 300px;
+      height: 200px;
+    }
+
+    #yesBtn, #noBtn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    #yesBtn {
+      left: 40px;
+      background-color: #ff1493;
+      color: white;
+    }
+
+    #noBtn {
+      left: 180px;
+      background-color: #ffffff;
+      color: #ff1493;
+      border: 2px solid #ff1493;
+    }
+  </style>
+</head>
+<body>
+  <h1>💕 Selamat datang Intan Briliyani Mokodongan! 💕</h1>
+  <button id="startBtn" class="btn">Klik untuk Lihat</button>
+
+  <div id="question">
+    <div id="questionText">Maaf yaa  😳</div>
+    <div id="buttons">
+      <button id="yesBtn" class="btn">dimaafin! </button>
+      <button id="noBtn" class="btn"> tidak dimaafin </button>
+    </div>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const questionDiv = document.getElementById("question");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const buttonsContainer = document.getElementById("buttons");
+
+    startBtn.addEventListener("click", () => {
+      startBtn.style.display = "none";
+      questionDiv.style.display = "flex";
+    });
+
+    noBtn.addEventListener("mouseenter", () => {
+      const containerRect = buttonsContainer.getBoundingClientRect();
+      const yesBtnRect = yesBtn.getBoundingClientRect();
+
+      let newLeft, newTop;
+
+      do {
+        newLeft = Math.floor(Math.random() * (containerRect.width - noBtn.offsetWidth));
+        newTop = Math.floor(Math.random() * (containerRect.height - noBtn.offsetHeight));
+      } while (
+        Math.abs(newLeft - yesBtn.offsetLeft) < 80 &&
+        Math.abs(newTop - yesBtn.offsetTop) < 80
+      );
+
+      noBtn.style.left = `${newLeft}px`;
+      noBtn.style.top = `${newTop}px`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      questionDiv.innerHTML = "<h2>Yayyyy aku dimaafin! 💖💑</h2>";
+    })
+    
+  </script>
+</body>
+</html>
